@@ -1,21 +1,22 @@
 # How to write the daily update (data.json)
 
-Reader: Eliran, a long-term passive investor who buys an S&P 500 tracker every month and does not know market jargon. He wants to understand "what happened today" as someone with no market background.
+Reader: Eliran, a long-term passive investor who buys an S&P 500 tracker every month and has no market background. He wants short, interesting stories about specific companies and their ripple effects, not index numbers. No long text.
 
-## Language (Hebrew)
-- Very simple, warm Hebrew. Short sentences. One idea per slide.
-- Every term gets explained the first time it appears: use the slide's `term` field ({w, d}) or explain it in the sentence. Analogies from daily life are good (grades average, price of bread).
-- Translate percentages into something tangible when it helps ("on every 1,000 ILS, about 60 agorot").
-- Always connect back to him: "the index you invest in", "you own a small piece of this company".
-- No buy/sell advice, no price predictions. Informational only.
-- No jargon left unexplained: תשואת אג"ח, מכפיל, JOLTS, ISM, basis points etc. If a number is not needed to understand the day, leave it out.
+## What to pick
+- 3 to 4 stories from the most recent US session, each about a specific company or sector event (earnings, a government decision, a new technology, a CEO in trouble, a big deal).
+- Prefer stories with a clear chain: event at company X -> effect on Y (competitors, suppliers, customers, a whole sector, another country) -> a general lesson.
+- Index numbers appear only once, in the one-line `summary`.
 
-## Structure
-- `slides`: 5 to 7 slides. Order: (1) what the S&P 500 did, in plain terms; (2) the other indices, briefly; (3) the standout company or sector and why; (4-5) the big picture (jobs, prices, interest) explained simply; (6) what's coming this week, with Israel times; (7) "what this means for you" for a monthly long-term buyer.
-- `report`: overview, movers, macro, ahead, longterm, terms (a small glossary of the words used today), sources (https only).
-- `indices`: S&P 500 first, labelled "(המדד שלך)".
-- Dates and times in Israel time. Market data = the most recent US close.
-- Check numbers against at least one closing report and list it in sources.
+## Each story = exactly 3 slides
+1. `step: "מה קרה"` - the event, 1 to 2 short sentences.
+2. `step: "אפקט הדומינו"` - who else was affected and why, 1 to 2 sentences, with the moves (%).
+3. `step: "מה לומדים"` - the general pattern ("trouble for the leader = opportunity for rivals", "fear in one place = demand elsewhere"), and how it connects to his S&P 500 holding (is the company in the index? how big a part?).
+- Max ~35 words per slide. Very simple Hebrew. Explain at most one term per slide with `term` {w, d}.
+- "Opportunity" is framed as understanding how markets work, never as advice to buy or sell a specific stock. No price predictions.
+- Every story has a `source` {n, u} (https) of the main article used. Cross-check numbers with a second source when possible.
+
+## Fields
+`date` (YYYY-MM-DD of the US session), `label` (Hebrew day + date), `summary` (one line), `stories[]`: `id` (unique per day), `title` (1 word, for the ring), `icon` (chip, shield, down, up, health, globe, coin), `color` (deep hex, white text must read on it), `headline`, `teaser`, `slides[3]`, `source`.
 
 ## When to update
-Mornings after a US trading day: Tuesday to Saturday mornings Israel time, each covering the previous US session (Saturday covers Friday). Sunday and Monday mornings have no new close; skip them, and skip mornings after US market holidays.
+Tuesday to Saturday mornings Israel time, each covering the previous US session. Skip Sunday and Monday mornings and mornings after US market holidays.

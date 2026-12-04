@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>סטוריז שוק ההון</title>
-<meta name="theme-color" content="#00a86b">
+<meta name="theme-color" content="#0e1525">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="השוק שלי">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,134 +14,91 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm morning paper for a long-term investor, short and friendly, never hype
-   IDEA: a medicine-box label: every day one dose of market, one dose of learning, one monthly dose of buying
-   PICTURE: the story rings and the live index strip are the picture; the full-screen story is the product
-   COLOUR and TYPE: white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d. Heebo 800 + Heebo
-   LAYOUT: phone column; header, rings, index strip, three label cards cut like a box; stories open full screen */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0a0a0a,#eaf5ef);--mute:light-dark(#4a5a52,#9fb8ab);
---em:#00a86b;--pk:#ffd6e0;--line:light-dark(#0a0a0a,#2b4a3b);--card:light-dark(#fff,#0a2219);--up:light-dark(#00804f,#3fd99a);--dn:light-dark(#c8243d,#ff7b8e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: a friend telling you the day's most interesting story in two sentences
+   IDEA: a phone's stories tray: a few circles, one tap, one idea per screen
+   PICTURE: the story rings and full-screen story cards are the whole product
+   COLOUR and TYPE: night navy #0e1525 in both themes, each story its own deep colour; Heebo 800 + Heebo
+   LAYOUT: one narrow column: date, title, rings, one market line, story list. Nothing else */
+:root{color-scheme:dark;--bg:#0e1525;--ink:#f2f4f8;--mute:#94a0b8;--line:#1f2a40;--card:#151e33;--up:#4fd69c;--dn:#ff7b8e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
-.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-header h1{font-weight:800;font-size:34px;line-height:1.05;margin:4px 0 2px;text-wrap:balance}
-header p{margin:0;color:var(--mute)}
-.rings{display:flex;gap:16px;overflow-x:auto;padding:18px 2px 8px;scroll-snap-type:x mandatory}
-.ring{flex:none;scroll-snap-align:start;background:none;border:0;padding:0;display:grid;justify-items:center;gap:6px;width:84px}
-.ring .o{width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(var(--em),#7be3b8,var(--pk),var(--em))}
-.ring.seen .o{background:light-dark(#c9d3ce,#2b4a3b)}
-.ring .i{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center}
-.ring svg{width:38px;height:38px}
-.ring span{font-size:13px;font-weight:500;text-align:center;line-height:1.2}
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
-.strip div{padding:12px 10px;border-inline-start:2px solid var(--line)}.strip div:first-child{border:0}
-.strip b{display:block;font-size:13px;color:var(--mute);font-weight:500}
-.strip .v{font-weight:800;font-size:clamp(17px,4.6vw,22px);white-space:nowrap;direction:ltr;text-align:end}
-.strip .c{font-size:14px;font-weight:700;white-space:nowrap;direction:ltr;text-align:end}
-.up{color:var(--up)}.dn{color:var(--dn)}
-.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
-.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
-.box>button{border:0;text-align:start;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:6px}
-.box .a{grid-column:1/-1;background:var(--em);color:#fff;min-height:170px}
-.box .b{background:var(--pk);color:#0a0a0a;border-inline-end:2px solid var(--line)}
-.box .c2{background:var(--card)}
-.box small{font-size:13px;font-weight:500;opacity:.85}
-.box strong{font-size:21px;font-weight:800;line-height:1.15;text-wrap:balance}
-.box em{font-style:normal;font-size:15px;opacity:.9;margin-top:auto}
-.disc{margin-top:26px;font-size:13px;color:var(--mute);border-top:2px solid var(--line);padding-top:12px}
-/* story viewer */
-.sv{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;color:#fff;padding:12px 14px 18px;touch-action:manipulation;user-select:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 18px 40px}
+.date{margin:0;color:var(--mute);font-size:14px}
+h1{font-weight:800;font-size:32px;line-height:1.05;margin:4px 0 0}
+.rings{display:flex;gap:14px;overflow-x:auto;padding:20px 2px 6px;scrollbar-width:none}
+.rings::-webkit-scrollbar{display:none}
+.ring{flex:none;background:none;border:0;padding:0;display:grid;justify-items:center;gap:6px;width:76px}
+.ring .o{width:72px;height:72px;border-radius:50%;padding:3px;background:var(--c)}
+.ring.seen .o{background:#3a4660}
+.ring .i{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center;background:var(--card)}
+.ring svg{width:32px;height:32px}
+.ring span{font-size:13px;line-height:1.2;text-align:center;color:var(--mute)}
+.mkt{margin:18px 0 6px;padding:14px 16px;border-radius:14px;background:var(--card);font-size:15px;line-height:1.5}
+.mkt b{white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.list{display:grid;gap:10px;margin-top:14px}
+.row{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--card);border:0;border-radius:14px;padding:14px;min-height:64px}
+.row i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:8px}
+.row b{display:block;font-size:17px;line-height:1.3}
+.row span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.disc{margin-top:26px;font-size:13px;color:var(--mute)}
+.sv{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:var(--c);touch-action:manipulation;user-select:none}
 .sv.on{display:flex}
-.sv.k-market{background:linear-gradient(170deg,#00a86b,#00744a)}
-.sv.k-lesson{background:linear-gradient(170deg,#ffd6e0,#ffb3c6);color:#0a0a0a}
-.sv.k-buy{background:linear-gradient(170deg,#0a0a0a,#063321)}
-.bars{display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(127,127,127,.45);overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:currentColor}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
 .top{display:flex;align-items:center;gap:10px;margin-top:12px}
-.top .t{flex:1;line-height:1.2}.top .t b{display:block;font-size:15px}.top .t span{font-size:13px;opacity:.8}
-.x{background:none;border:0;width:44px;height:44px;font-size:28px;line-height:1}
-.body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:560px;width:100%;margin:0 auto;position:relative}
-.body h2{font-size:clamp(26px,7vw,36px);line-height:1.1;font-weight:800;margin:0 0 14px;text-wrap:balance}
-.body p{font-size:clamp(19px,5vw,23px);line-height:1.45;margin:0;font-weight:500}
-.body .chk{display:grid;gap:10px;margin-top:8px}
-.body label{display:flex;gap:12px;align-items:center;font-size:18px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px;min-height:48px;position:relative;z-index:3}
-.body input[type=checkbox]{width:24px;height:24px;accent-color:#00a86b;flex:none}
-.zone{position:absolute;top:0;bottom:0;width:38%;z-index:2;background:none;border:0}
-.zone.prev{right:0}.zone.next{left:0}
-.cta{align-self:center;background:rgba(255,255,255,.18);border:1.5px solid currentColor;border-radius:999px;padding:11px 22px;min-height:44px;font-weight:700;position:relative;z-index:3}
-.k-lesson .cta{background:rgba(0,0,0,.06)}
-.term{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.16);font-size:16px;line-height:1.45;position:relative;z-index:3}.k-lesson .term{background:rgba(0,0,0,.06)}.term b{display:block;font-size:13px;opacity:.85;margin-bottom:2px}
+.top .t{flex:1;line-height:1.25}.top .t b{display:block;font-size:15px}.top .t span{font-size:13px;opacity:.8}
+.x{background:none;border:0;width:44px;height:44px;font-size:30px;line-height:1;color:#fff}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto;position:relative}
+.step{font-size:14px;font-weight:700;opacity:.75;margin-bottom:8px}
+.body h2{font-size:clamp(28px,7.5vw,38px);line-height:1.1;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.body p{font-size:clamp(19px,5vw,22px);line-height:1.45;margin:0;font-weight:500}
+.term{margin-top:20px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.22);font-size:15px;line-height:1.45}
+.term b{display:block;font-size:13px;opacity:.8;margin-bottom:2px}
+.chk{display:grid;gap:10px;margin-top:8px}
+.chk label{display:flex;gap:12px;align-items:center;font-size:18px;background:rgba(0,0,0,.22);border-radius:12px;padding:12px;min-height:48px;position:relative;z-index:3}
+.chk input{width:24px;height:24px;accent-color:#4fd69c;flex:none}
 .big{font-size:clamp(56px,18vw,88px);font-weight:800;line-height:1}
-/* report */
-.rp{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;display:none}
-.rp.on{display:block}
-.rp .bar{position:sticky;top:0;background:var(--em);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
-.rp .bar b{flex:1;font-size:17px}
-.rp h2{font-size:32px;line-height:1.05;font-weight:800;margin:6px 0 4px;text-wrap:balance}
-.rp h3{font-size:21px;margin:26px 0 8px;font-weight:800}
-.rp ul{padding-inline-start:20px;margin:0}.rp li{margin-bottom:10px}
-table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start}
-td.n{text-align:end;direction:ltr;white-space:nowrap;font-weight:700}
-.ask{border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:26px;background:var(--card)}
-.ask .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.ask input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.btn{background:var(--em);color:#fff;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700}
-.btn.o{background:none;color:var(--ink);border:2px solid var(--line)}
-.out{white-space:pre-wrap;margin-top:12px}
-a{color:var(--up)}
+.zone{position:absolute;top:0;bottom:0;width:40%;z-index:2;background:none;border:0}
+.zone.prev{right:0}.zone.next{left:0}
+.src{align-self:center;color:#fff;background:rgba(0,0,0,.22);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;text-decoration:none;position:relative;z-index:3}
 @media (prefers-reduced-motion:reduce){.bars i b{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <p id="today"></p>
-    <h1>הבוקר שלך בשוק ההון</h1>
-    <p>שלוש דקות ביום: מה קרה, מה כדאי להבין, ומתי קונים.</p>
-  </header>
+  <p class="date" id="today"></p>
+  <h1>מה קרה בשוק</h1>
   <div class="rings" id="rings"></div>
-  <div class="strip" id="strip"><div><b>S&amp;P 500</b><div class="v">…</div></div><div><b>נאסד"ק</b><div class="v">…</div></div><div><b>דאו ג'ונס</b><div class="v">…</div></div></div>
-  <p class="note" id="mnote">טוען את עדכון השוק…</p>
-  <div class="box">
-    <button class="a" data-open="market"><small id="mdate">עדכון שוק</small><strong id="mhead">טוען…</strong><em>לצפייה בסטורי ←</em></button>
-    <button class="b" data-open="lesson"><small>שיעור היום</small><strong id="lhead"></strong><em>דקה אחת ←</em></button>
-    <button class="c2" data-open="buy"><small>יום הקנייה</small><strong id="bhead"></strong><em id="bsub"></em></button>
-  </div>
-  <p class="disc">המידע כאן הוא לימודי ואינפורמטיבי בלבד ואינו ייעוץ השקעות או המלצה לפעולה. נתוני השוק נאספים ממקורות חדשותיים ועשויים להכיל טעויות.</p>
+  <div class="mkt" id="mkt">טוען…</div>
+  <div class="list" id="list"></div>
+  <p class="disc">לימוד ומידע בלבד, לא ייעוץ השקעות ולא המלצה לקנות או למכור.</p>
 </div>
-
 <div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="סטורי">
   <div class="bars" id="bars"></div>
   <div class="top"><div class="t"><b id="svt"></b><span id="svd"></span></div><button class="x" id="svx" aria-label="סגירה">×</button></div>
   <div class="body" id="svb"></div>
-  <button class="cta" id="svc" hidden></button>
+  <a class="src" id="src" target="_blank" rel="noopener" hidden></a>
 </div>
-
-<div class="rp" id="rp" role="dialog" aria-modal="true" aria-label="הדוח המלא">
-  <div class="bar"><b>הדוח המלא</b><button class="x" id="rpx" aria-label="סגירה" style="color:#fff">×</button></div>
-  <div class="wrap" id="rpb"></div>
-</div>
-
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const now=new Date();
-const pad=n=>String(n).padStart(2,'0');
-const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const todayKey=iso(now);
-const heDate=d=>d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
-document.getElementById('today').textContent=heDate(now);
+const now=new Date(),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),todayKey=iso(now);
+document.getElementById('today').textContent=now.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+const IC={
+chip:'<path d="M11 11h18v18H11z"/><path d="M16 6v5M24 6v5M16 29v5M24 29v5M6 16h5M6 24h5M29 16h5M29 24h5"/>',
+shield:'<path d="M20 5l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z"/><path d="M15 20l4 4 7-8"/>',
+down:'<path d="M5 10l10 11 6-5 14 15"/><path d="M27 31h8v-8"/>',
+up:'<path d="M5 30l10-11 6 5 14-15"/><path d="M27 9h8v8"/>',
+health:'<path d="M20 34s-13-8-13-17a7 7 0 0113-4 7 7 0 0113 4c0 9-13 17-13 17z"/>',
+globe:'<circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c5 5 5 23 0 28M20 6c-5 5-5 23 0 28"/>',
+coin:'<circle cx="20" cy="20" r="14"/><path d="M24 14h-6a3 3 0 000 6h4a3 3 0 010 6h-7M20 11v3M20 26v3"/>',
+book:'<path d="M6 10c5-2 10-2 14 1 4-3 9-3 14-1v20c-5-2-10-2-14 1-4-3-9-3-14-1z"/><path d="M20 11v20"/>',
+cal:'<rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 17h28M13 5v7M27 5v7"/><path d="M14 26l4 4 8-9"/>'};
+const svg=k=>'<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||IC.globe)+'</svg>';
 
-const ICON={
-market:'<svg viewBox="0 0 40 40" fill="none" stroke="#00a86b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 30l9-10 7 6 13-15"/><path d="M26 11h8v8"/></svg>',
-lesson:'<svg viewBox="0 0 40 40" fill="none" stroke="#e0557a" stroke-width="3.2" stroke-linejoin="round"><path d="M6 10c5-2 10-2 14 1 4-3 9-3 14-1v20c-5-2-10-2-14 1-4-3-9-3-14-1z"/><path d="M20 11v20"/></svg>',
-buy:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 17h28M13 5v7M27 5v7"/><path d="M14 26l4 4 8-9" stroke="#00a86b"/></svg>'};
-
-/* ---------- lessons ---------- */
 const LESSONS=[
 {t:'מה זה בעצם S&P 500?',s:['מדד של 500 מהחברות הגדולות בארה"ב, כמו אפל, מיקרוסופט ואנבידיה.','הוא משוקלל לפי שווי שוק: חברה גדולה יותר משפיעה יותר על המדד. עשר החברות הגדולות מהוות כשליש ממנו.','קרן מחקה (כמו של אינבסקו) קונה את כל המדד בשבילך, כך שבקנייה אחת אתה שותף קטן ב-500 חברות.'],k:'קנייה אחת = פיזור על 500 חברות.'},
 {t:'השקעה חודשית קבועה',s:['השיטה נקראת DCA: קונים באותו סכום בכל חודש, בלי לנסות לנחש את השוק.','כשהמחיר נמוך הסכום קונה יותר יחידות, וכשהוא גבוה פחות. לאורך זמן זה מאזן את מחיר הקנייה.','היתרון הגדול הוא פסיכולוגי: ההחלטה כבר התקבלה, ולא צריך לפחד מ"רגע לא טוב".'],k:'עקביות מנצחת תזמון.'},
@@ -158,107 +116,65 @@ const LESSONS=[
 {t:'דוח התעסוקה',s:['ביום שישי הראשון של כל חודש ארה"ב מפרסמת כמה משרות נוספו במשק.','משרות רבות מדי עלולות להעיד על כלכלה חמה ועל ריבית גבוהה לאורך זמן. מעט מדי מעורר חשש מהאטה.','לכן לפעמים "חדשות טובות" על המשק גורמות לירידה בשוק. ההגיון הוא דרך הריבית.'],k:'בשוק, טוב ורע נמדדים מול הציפיות.'}];
 const dayN=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,0,1))/864e5);
 const lesson=LESSONS[((dayN%LESSONS.length)+LESSONS.length)%LESSONS.length];
-document.getElementById('lhead').textContent=lesson.t;
-
-/* ---------- buy day ---------- */
 function firstBizDay(y,m){const d=new Date(y,m,1);while(d.getDay()===0||d.getDay()===6||(m===0&&d.getDate()===1))d.setDate(d.getDate()+1);return d}
-const mKey=now.getFullYear()+'-'+pad(now.getMonth()+1);
-const thisBuy=firstBizDay(now.getFullYear(),now.getMonth());
-const nextBuy=firstBizDay(now.getFullYear(),now.getMonth()+1);
-const STEPS=['ההפקדה החודשית נכנסה לחשבון','בדקתי את יתרת המזומן הפנויה','ביצעתי את הקנייה הקבועה בקרן ה-S&P 500','בדקתי שהפקודה בוצעה ובאיזה מחיר','לא שיניתי את התוכנית בגלל כותרות החדשות'];
-const chk=()=>store.get('buy-'+mKey,[]);
-const done=()=>chk().length>=3&&chk().includes(2);
-function buyCard(){
-  const daysTo=Math.round((new Date(nextBuy.getFullYear(),nextBuy.getMonth(),nextBuy.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-  const isToday=iso(thisBuy)===todayKey;
-  document.getElementById('bhead').textContent=isToday?'היום יום קנייה!':done()?'הקנייה של החודש בוצעה':'עוד '+daysTo+' ימים';
-  document.getElementById('bsub').textContent=isToday||!done()?'לצ\'קליסט ←':'הבא: '+nextBuy.toLocaleDateString('he-IL',{day:'numeric',month:'long'});
-  return {daysTo,isToday};
+const mKey=now.getFullYear()+'-'+pad(now.getMonth()+1),thisBuy=firstBizDay(now.getFullYear(),now.getMonth()),nextBuy=firstBizDay(now.getFullYear(),now.getMonth()+1);
+const STEPS=['ההפקדה החודשית נכנסה','ביצעתי את הקנייה הקבועה','לא שיניתי את התוכנית בגלל כותרות'];
+const chk=()=>store.get('buy2-'+mKey,[]);
+
+const FIXED=[
+ {id:'lesson',title:'שיעור יומי',icon:'book',color:'#b8325f',teaser:lesson.t,slides:[{h:lesson.t,p:lesson.s[0]},{p:lesson.s[1]},{h:'בשורה אחת',p:lesson.k}]},
+ {id:'buy',title:'יום קנייה',icon:'cal',color:'#2f6b4f',build(){const days=Math.round((new Date(nextBuy.getFullYear(),nextBuy.getMonth(),nextBuy.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);const today=iso(thisBuy)===todayKey;
+   return[today?{h:'היום יום קנייה',p:'לא מחכים ל"רגע טוב". הקבוע הוא הרגע הטוב.'}:{big:String(days),h:'ימים לקנייה הבאה',p:nextBuy.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})},{h:'צ\'קליסט החודש',checklist:true}]}}];
+let DATA=null,ALL=[];
+const seen=id=>store.get('seen2-'+id,'')===todayKey+(DATA?DATA.date:'');
+function render(){
+  const news=DATA&&Array.isArray(DATA.stories)?DATA.stories:[];
+  ALL=news.concat(FIXED);
+  document.getElementById('rings').innerHTML=ALL.map((s,i)=>'<button class="ring'+(seen(s.id)?' seen':'')+'" data-i="'+i+'" style="--c:'+esc(s.color)+'"><span class="o"><span class="i">'+svg(s.icon)+'</span></span><span>'+esc(s.title)+'</span></button>').join('');
+  document.getElementById('list').innerHTML=news.map((s,i)=>'<button class="row" data-i="'+i+'" style="--c:'+esc(s.color)+'"><i></i><div><b>'+esc(s.headline||s.title)+'</b><span>'+esc(s.teaser||'')+'</span></div></button>').join('');
 }
-buyCard();
+render();
 
-/* ---------- market data (from db) ---------- */
-let M=null;
-const fmtC=c=>(c>0?'+':'')+Number(c).toFixed(2)+'%';
-function renderMarket(){
-  const st=document.getElementById('strip');
-  if(!M){return}
-  const ix=Array.isArray(M.indices)?M.indices.slice(0,3):[];
-  st.innerHTML=ix.map(i=>'<div><b>'+esc(i.n)+'</b><div class="v">'+esc(i.v)+'</div><div class="c '+(Number(i.c)>=0?'up':'dn')+'">'+esc(fmtC(i.c))+'</div></div>').join('');
-  document.getElementById('mnote').textContent='נכון ל'+(M.label||M.date||'')+(M.updated?' · עודכן '+M.updated:'');
-  document.getElementById('mdate').textContent='עדכון שוק · '+(M.short||'');
-  document.getElementById('mhead').textContent=(M.headline||'');
-}
-
-/* ---------- stories ---------- */
-const STORIES={
- market:()=>({t:'עדכון שוק',d:M?(M.label||''):'',slides:M&&Array.isArray(M.slides)?M.slides.map(s=>({h:s.h,p:s.p})):[{h:'אין עדיין עדכון',p:'העדכון היומי עוד לא הגיע. נסה לרענן בעוד כמה דקות.'}],cta:M?'קרא את הדוח המלא ←':null}),
- lesson:()=>({t:'שיעור היום',d:lesson.t,slides:[{h:lesson.t,p:lesson.s[0]},{p:lesson.s[1]},{p:lesson.s[2]},{h:'השורה התחתונה',p:lesson.k}],cta:null}),
- buy:()=>{const b=buyCard();return{t:'יום הקנייה',d:'תחילת כל חודש',slides:[
-   b.isToday?{h:'היום יום קנייה',p:'זה הרגע של התוכנית שלך. לא צריך לבדוק אם "עכשיו זמן טוב". הזמן הטוב הוא הקבוע.'}:{big:String(b.daysTo),h:'ימים ליום הקנייה הבא',p:nextBuy.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+'. ההפקדה החודשית צריכה להיכנס לפני כן.'},
-   {h:'צ\'קליסט לחודש הזה',checklist:true},
-   {h:'תזכורת',p:'מה שקרה בשוק החודש לא משנה את התוכנית. ירידה פירושה שהקנייה הזו זולה יותר.'}],cta:null}}
-};
-const ORDER=['market','lesson','buy'];
-const NAMES={market:'השוק היום',lesson:'שיעור יומי',buy:'יום קנייה'};
-const seen=k=>store.get('seen-'+k,'')===todayKey;
-function renderRings(){document.getElementById('rings').innerHTML=ORDER.map(k=>'<button class="ring'+(seen(k)?' seen':'')+'" data-open="'+k+'"><span class="o"><span class="i">'+ICON[k]+'</span></span><span>'+NAMES[k]+'</span></button>').join('')}
-renderRings();
-
-const sv=document.getElementById('sv'),bars=document.getElementById('bars'),svb=document.getElementById('svb'),svc=document.getElementById('svc');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cur=null,ci=0,si=0,timer=null,t0=0,elapsed=0,paused=false;const DUR=8000;
-function open(k){cur=STORIES[k]();ci=ORDER.indexOf(k);si=0;sv.className='sv on k-'+k;store.set('seen-'+k,todayKey);renderRings();
-  document.getElementById('svt').textContent=cur.t;document.getElementById('svd').textContent=cur.d;
-  bars.innerHTML=cur.slides.map(()=>'<i><b></b></i>').join('');show();document.getElementById('svx').focus()}
-function show(){const s=cur.slides[si];
+const sv=document.getElementById('sv'),bars=document.getElementById('bars'),svb=document.getElementById('svb'),src=document.getElementById('src');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=9000;
+let cur=null,ci=0,si=0,slides=[],timer=null,t0=0,elapsed=0,paused=false,pd=0;
+function open(i){cur=ALL[i];if(!cur)return;ci=i;si=0;slides=cur.build?cur.build():cur.slides||[];
+  store.set('seen2-'+cur.id,todayKey+(DATA?DATA.date:''));
+  sv.style.setProperty('--c',cur.color);sv.className='sv on';
+  document.getElementById('svt').textContent=cur.title;document.getElementById('svd').textContent=cur.id==='lesson'||cur.id==='buy'?'':(DATA&&DATA.label)||'';
+  bars.innerHTML=slides.map(()=>'<i><b></b></i>').join('');show();document.getElementById('svx').focus()}
+function show(){const s=slides[si];
   let h='<button class="zone prev" aria-label="הקודם"></button><button class="zone next" aria-label="הבא"></button>';
+  if(s.step)h+='<div class="step">'+esc(s.step)+'</div>';
   if(s.big)h+='<div class="big">'+esc(s.big)+'</div>';
   if(s.h)h+='<h2>'+esc(s.h)+'</h2>';
   if(s.p)h+='<p>'+esc(s.p)+'</p>';
-  if(s.term&&s.term.w)h+='<div class="term"><b>מילה חדשה: '+esc(s.term.w)+'</b>'+esc(s.term.d)+'</div>';
-  if(s.checklist){const c=chk();h+='<div class="chk">'+STEPS.map((t,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(c.includes(i)?' checked':'')+'>'+esc(t)+'</label>').join('')+'</div>'}
+  if(s.term&&s.term.w)h+='<div class="term"><b>מה זה '+esc(s.term.w)+'?</b>'+esc(s.term.d)+'</div>';
+  if(s.checklist){const c=chk();h+='<div class="chk">'+STEPS.map((t,i)=>'<label><input type="checkbox" data-c="'+i+'"'+(c.includes(i)?' checked':'')+'>'+esc(t)+'</label>').join('')+'</div>'}
   svb.innerHTML=h;
   [...bars.children].forEach((b,i)=>{const f=b.firstChild;f.style.transition='none';f.style.width=i<si?'100%':'0'});
-  svc.hidden=!(cur.cta&&si===cur.slides.length-1);svc.textContent=cur.cta||'';
+  const last=si===slides.length-1,srcOk=cur.source&&/^https:\/\//.test(cur.source.u||'');
+  src.hidden=!(last&&srcOk);if(srcOk){src.href=cur.source.u;src.textContent='מקור: '+cur.source.n}
   elapsed=0;paused=!!s.checklist;start()}
-function start(){clearTimeout(timer);if(paused)return;const f=bars.children[si].firstChild;const left=DUR-elapsed;t0=Date.now();
+function start(){clearTimeout(timer);if(paused)return;const f=bars.children[si].firstChild,left=DUR-elapsed;t0=Date.now();
   requestAnimationFrame(()=>{f.style.transition=reduce?'none':'width '+left+'ms linear';f.style.width='100%'});timer=setTimeout(next,left)}
 function hold(){if(paused)return;clearTimeout(timer);elapsed+=Date.now()-t0;const f=bars.children[si].firstChild;f.style.transition='none';f.style.width=(elapsed/DUR*100)+'%';paused=true}
-function resume(){if(!paused||cur.slides[si].checklist)return;paused=false;start()}
-function next(){if(si<cur.slides.length-1){si++;show()}else if(ci<ORDER.length-1){open(ORDER[ci+1])}else close()}
-function prev(){if(si>0){si--;show()}else if(ci>0){open(ORDER[ci-1])}else show()}
-function close(){clearTimeout(timer);sv.className='sv';cur=null}
-let pd=0;
+function resume(){if(!paused||slides[si].checklist)return;paused=false;start()}
+function next(){if(si<slides.length-1){si++;show()}else if(ci<ALL.length-1)open(ci+1);else close()}
+function prev(){if(si>0){si--;show()}else if(ci>0)open(ci-1);else show()}
+function close(){clearTimeout(timer);sv.className='sv';cur=null;render()}
 svb.addEventListener('click',e=>{const lp=pd&&Date.now()-pd>350;pd=0;if(lp)return;if(e.target.closest('.prev'))prev();else if(e.target.closest('.next'))next()});
-svb.addEventListener('change',e=>{const i=+e.target.dataset.i;let c=chk().filter(x=>x!==i);if(e.target.checked)c.push(i);store.set('buy-'+mKey,c);buyCard()});
 svb.addEventListener('pointerdown',e=>{if(e.target.closest('.zone')){pd=Date.now();hold()}});
-['pointerup','pointercancel','pointerleave'].forEach(n=>svb.addEventListener(n,()=>{if(cur&&!cur.slides[si].checklist)resume()}));
+['pointerup','pointercancel','pointerleave'].forEach(n=>svb.addEventListener(n,()=>{if(cur)resume()}));
+svb.addEventListener('change',e=>{const i=+e.target.dataset.c;let c=chk().filter(x=>x!==i);if(e.target.checked)c.push(i);store.set('buy2-'+mKey,c)});
 document.getElementById('svx').onclick=close;
-svc.onclick=()=>{close();openReport()};
-document.addEventListener('keydown',e=>{if(rp.classList.contains('on')){if(e.key==='Escape')rp.classList.remove('on');return}
-  if(!cur)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')next();else if(e.key==='ArrowRight')prev()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')next();else if(e.key==='ArrowRight')prev()});
+document.addEventListener('click',e=>{const b=e.target.closest('.ring,.row');if(b)open(+b.dataset.i)});
 
-/* ---------- report ---------- */
-const rp=document.getElementById('rp'),rpb=document.getElementById('rpb');
-function openReport(){if(!M)return;const r=M.report||{};
-  const li=a=>(Array.isArray(a)?a:[]).map(x=>typeof x==='string'?'<li>'+esc(x)+'</li>':'<li><b>'+esc(x.b)+':</b> '+esc(x.t)+'</li>').join('');
-  rpb.innerHTML='<p class="note">'+esc(M.label)+'</p><h2>'+esc(M.headline)+'</h2>'+
-  '<table><tbody>'+(M.indices||[]).map(i=>'<tr><td>'+esc(i.n)+'</td><td class="n">'+esc(i.v)+'</td><td class="n '+(Number(i.c)>=0?'up':'dn')+'">'+esc(fmtC(i.c))+'</td></tr>').join('')+'</tbody></table>'+
-  '<h3>מה קרה, בקצרה</h3><p>'+esc(r.overview)+'</p>'+
-  '<h3>מי זזה ולמה</h3><ul>'+li(r.movers)+'</ul>'+
-  '<h3>התמונה הגדולה</h3><ul>'+li(r.macro)+'</ul>'+
-  '<h3>מה מחכה בהמשך</h3><ul>'+li(r.ahead)+'</ul>'+
-  '<h3>ומה זה אומר בשבילך?</h3><p>'+esc(r.longterm)+'</p>'+
-    ((r.terms||[]).length?'<h3>מילון קטן</h3><ul>'+li((r.terms||[]).map(t=>({b:t.w,t:t.d})))+'</ul>':'')+
-    '<h3>מקורות</h3><ul>'+(r.sources||[]).filter(s=>/^https:\/\//.test(s.u)).map(s=>'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a></li>').join('')+'</ul>'+
-  '<p class="disc">מידע לימודי בלבד, לא ייעוץ השקעות.</p>';
-  rp.classList.add('on');rp.scrollTop=0}
-document.getElementById('rpx').onclick=()=>rp.classList.remove('on');
-
-/* ---------- data ---------- */
-fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{M=d;renderMarket()}).catch(()=>{document.getElementById('mnote').textContent='לא הצלחתי לטעון את עדכון השוק. נסה לרענן.';document.getElementById('mhead').textContent='אין עדכון זמין'});
+const mkt=document.getElementById('mkt');
+fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;
+  mkt.innerHTML='<span>'+esc(d.label||'')+':</span> '+esc(d.summary||'');render()})
+ .catch(()=>{mkt.textContent='לא הצלחתי לטעון את העדכון. נסה לרענן.'});
 }
 </script>
 </body>
