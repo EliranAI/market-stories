@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סטוריז שוק ההון</title>
+<meta name="theme-color" content="#00a86b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="השוק שלי">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm morning paper for a long-term investor, short and friendly, never hype
+   IDEA: a medicine-box label: every day one dose of market, one dose of learning, one monthly dose of buying
+   PICTURE: the story rings and the live index strip are the picture; the full-screen story is the product
+   COLOUR and TYPE: white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d. Heebo 800 + Heebo
+   LAYOUT: phone column; header, rings, index strip, three label cards cut like a box; stories open full screen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0a0a0a,#eaf5ef);--mute:light-dark(#4a5a52,#9fb8ab);
+--em:#00a86b;--pk:#ffd6e0;--line:light-dark(#0a0a0a,#2b4a3b);--card:light-dark(#fff,#0a2219);--up:light-dark(#00804f,#3fd99a);--dn:light-dark(#c8243d,#ff7b8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-weight:800;font-size:34px;line-height:1.05;margin:4px 0 2px;text-wrap:balance}
+header p{margin:0;color:var(--mute)}
+.rings{display:flex;gap:16px;overflow-x:auto;padding:18px 2px 8px;scroll-snap-type:x mandatory}
+.ring{flex:none;scroll-snap-align:start;background:none;border:0;padding:0;display:grid;justify-items:center;gap:6px;width:84px}
+.ring .o{width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(var(--em),#7be3b8,var(--pk),var(--em))}
+.ring.seen .o{background:light-dark(#c9d3ce,#2b4a3b)}
+.ring .i{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center}
+.ring svg{width:38px;height:38px}
+.ring span{font-size:13px;font-weight:500;text-align:center;line-height:1.2}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.strip div{padding:12px 10px;border-inline-start:2px solid var(--line)}.strip div:first-child{border:0}
+.strip b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.strip .v{font-weight:800;font-size:clamp(17px,4.6vw,22px);white-space:nowrap;direction:ltr;text-align:end}
+.strip .c{font-size:14px;font-weight:700;white-space:nowrap;direction:ltr;text-align:end}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.box>button{border:0;text-align:start;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.box .a{grid-column:1/-1;background:var(--em);color:#fff;min-height:170px}
+.box .b{background:var(--pk);color:#0a0a0a;border-inline-end:2px solid var(--line)}
+.box .c2{background:var(--card)}
+.box small{font-size:13px;font-weight:500;opacity:.85}
+.box strong{font-size:21px;font-weight:800;line-height:1.15;text-wrap:balance}
+.box em{font-style:normal;font-size:15px;opacity:.9;margin-top:auto}
+.disc{margin-top:26px;font-size:13px;color:var(--mute);border-top:2px solid var(--line);padding-top:12px}
+/* story viewer */
+.sv{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;color:#fff;padding:12px 14px 18px;touch-action:manipulation;user-select:none}
+.sv.on{display:flex}
+.sv.k-market{background:linear-gradient(170deg,#00a86b,#00744a)}
+.sv.k-lesson{background:linear-gradient(170deg,#ffd6e0,#ffb3c6);color:#0a0a0a}
+.sv.k-buy{background:linear-gradient(170deg,#0a0a0a,#063321)}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:2px;background:rgba(127,127,127,.45);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:currentColor}
+.top{display:flex;align-items:center;gap:10px;margin-top:12px}
+.top .t{flex:1;line-height:1.2}.top .t b{display:block;font-size:15px}.top .t span{font-size:13px;opacity:.8}
+.x{background:none;border:0;width:44px;height:44px;font-size:28px;line-height:1}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:560px;width:100%;margin:0 auto;position:relative}
+.body h2{font-size:clamp(26px,7vw,36px);line-height:1.1;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.body p{font-size:clamp(19px,5vw,23px);line-height:1.45;margin:0;font-weight:500}
+.body .chk{display:grid;gap:10px;margin-top:8px}
+.body label{display:flex;gap:12px;align-items:center;font-size:18px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px;min-height:48px;position:relative;z-index:3}
+.body input[type=checkbox]{width:24px;height:24px;accent-color:#00a86b;flex:none}
+.zone{position:absolute;top:0;bottom:0;width:38%;z-index:2;background:none;border:0}
+.zone.prev{right:0}.zone.next{left:0}
+.cta{align-self:center;background:rgba(255,255,255,.18);border:1.5px solid currentColor;border-radius:999px;padding:11px 22px;min-height:44px;font-weight:700;position:relative;z-index:3}
+.k-lesson .cta{background:rgba(0,0,0,.06)}
+.big{font-size:clamp(56px,18vw,88px);font-weight:800;line-height:1}
+/* report */
+.rp{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;display:none}
+.rp.on{display:block}
+.rp .bar{position:sticky;top:0;background:var(--em);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.rp .bar b{flex:1;font-size:17px}
+.rp h2{font-size:32px;line-height:1.05;font-weight:800;margin:6px 0 4px;text-wrap:balance}
+.rp h3{font-size:21px;margin:26px 0 8px;font-weight:800}
+.rp ul{padding-inline-start:20px;margin:0}.rp li{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start}
+td.n{text-align:end;direction:ltr;white-space:nowrap;font-weight:700}
+.ask{border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:26px;background:var(--card)}
+.ask .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ask input{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.btn{background:var(--em);color:#fff;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.o{background:none;color:var(--ink);border:2px solid var(--line)}
+.out{white-space:pre-wrap;margin-top:12px}
+a{color:var(--up)}
+@media (prefers-reduced-motion:reduce){.bars i b{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p id="today"></p>
+    <h1>הבוקר שלך בשוק ההון</h1>
+    <p>שלוש דקות ביום: מה קרה, מה כדאי להבין, ומתי קונים.</p>
+  </header>
+  <div class="rings" id="rings"></div>
+  <div class="strip" id="strip"><div><b>S&amp;P 500</b><div class="v">…</div></div><div><b>נאסד"ק</b><div class="v">…</div></div><div><b>דאו ג'ונס</b><div class="v">…</div></div></div>
+  <p class="note" id="mnote">טוען את עדכון השוק…</p>
+  <div class="box">
+    <button class="a" data-open="market"><small id="mdate">עדכון שוק</small><strong id="mhead">טוען…</strong><em>לצפייה בסטורי ←</em></button>
+    <button class="b" data-open="lesson"><small>שיעור היום</small><strong id="lhead"></strong><em>דקה אחת ←</em></button>
+    <button class="c2" data-open="buy"><small>יום הקנייה</small><strong id="bhead"></strong><em id="bsub"></em></button>
+  </div>
+  <p class="disc">המידע כאן הוא לימודי ואינפורמטיבי בלבד ואינו ייעוץ השקעות או המלצה לפעולה. נתוני השוק נאספים ממקורות חדשותיים ועשויים להכיל טעויות.</p>
+</div>
+
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="סטורי">
+  <div class="bars" id="bars"></div>
+  <div class="top"><div class="t"><b id="svt"></b><span id="svd"></span></div><button class="x" id="svx" aria-label="סגירה">×</button></div>
+  <div class="body" id="svb"></div>
+  <button class="cta" id="svc" hidden></button>
+</div>
+
+<div class="rp" id="rp" role="dialog" aria-modal="true" aria-label="הדוח המלא">
+  <div class="bar"><b>הדוח המלא</b><button class="x" id="rpx" aria-label="סגירה" style="color:#fff">×</button></div>
+  <div class="wrap" id="rpb"></div>
+</div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const now=new Date();
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayKey=iso(now);
+const heDate=d=>d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('today').textContent=heDate(now);
+
+const ICON={
+market:'<svg viewBox="0 0 40 40" fill="none" stroke="#00a86b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 30l9-10 7 6 13-15"/><path d="M26 11h8v8"/></svg>',
+lesson:'<svg viewBox="0 0 40 40" fill="none" stroke="#e0557a" stroke-width="3.2" stroke-linejoin="round"><path d="M6 10c5-2 10-2 14 1 4-3 9-3 14-1v20c-5-2-10-2-14 1-4-3-9-3-14-1z"/><path d="M20 11v20"/></svg>',
+buy:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 17h28M13 5v7M27 5v7"/><path d="M14 26l4 4 8-9" stroke="#00a86b"/></svg>'};
+
+/* ---------- lessons ---------- */
+const LESSONS=[
+{t:'מה זה בעצם S&P 500?',s:['מדד של 500 מהחברות הגדולות בארה"ב, כמו אפל, מיקרוסופט ואנבידיה.','הוא משוקלל לפי שווי שוק: חברה גדולה יותר משפיעה יותר על המדד. עשר החברות הגדולות מהוות כשליש ממנו.','קרן מחקה (כמו של אינבסקו) קונה את כל המדד בשבילך, כך שבקנייה אחת אתה שותף קטן ב-500 חברות.'],k:'קנייה אחת = פיזור על 500 חברות.'},
+{t:'השקעה חודשית קבועה',s:['השיטה נקראת DCA: קונים באותו סכום בכל חודש, בלי לנסות לנחש את השוק.','כשהמחיר נמוך הסכום קונה יותר יחידות, וכשהוא גבוה פחות. לאורך זמן זה מאזן את מחיר הקנייה.','היתרון הגדול הוא פסיכולוגי: ההחלטה כבר התקבלה, ולא צריך לפחד מ"רגע לא טוב".'],k:'עקביות מנצחת תזמון.'},
+{t:'ריבית דריבית',s:['הרווח של השנה הזו מצטרף לקרן, ובשנה הבאה גם הוא מרוויח.','לדוגמה, בתשואה ממוצעת שנתית של 7%, סכום מוכפל בערך פי 2 תוך כ-10 שנים, ופי 4 תוך כ-20.','"כלל 72": מחלקים 72 בתשואה השנתית ומקבלים בערך כמה שנים לוקח לסכום להכפיל את עצמו.'],k:'הזמן הוא המנוע, לא הסכום.'},
+{t:'דמי ניהול: האויב השקט',s:['לכל קרן יש דמי ניהול שנתיים, שנגבים מתוך שווי ההשקעה בלי שתרגיש.','הפרש של 0.5% בשנה נשמע קטן, אבל על פני 25 שנה הוא יכול לאכול יותר מעשירית מהתיק.','בנוסף יש עמלות קנייה בבית ההשקעות. שווה לבדוק פעם בשנה כמה אתה משלם בפועל.'],k:'עלות נמוכה היא תשואה שמובטחת לך.'},
+{t:'צוברת מול מחלקת',s:['חברות במדד מחלקות דיבידנדים. קרן מחלקת מעבירה אותם אליך, קרן צוברת משקיעה אותם מחדש.','בקרן צוברת הכסף ממשיך לעבוד בלי שתצטרך לעשות כלום, ולרוב גם בלי אירוע מס בדרך.','כדאי לבדוק בדף הקרן איזה סוג קנית, כי זה משפיע על המיסוי ועל מה שתראה בחשבון.'],k:'צוברת = ריבית דריבית על אוטומט.'},
+{t:'למה כולם מסתכלים על אג"ח ל-10 שנים?',s:['התשואה על אג"ח ממשלת ארה"ב ל-10 שנים היא "המחיר של הכסף" לטווח ארוך.','כשהיא עולה, אג"ח בטוחות נהיות אטרקטיביות יותר ממניות, וחברות צמיחה נפגעות במיוחד.','לכן לפעמים המניות יורדות ביום שבו אין שום חדשות רעות על החברות עצמן.'],k:'ריבית גבוהה = לחץ על מחירי מניות.'},
+{t:'הפד ומה הוא עושה',s:['הפדרל ריזרב הוא הבנק המרכזי של ארה"ב. הכלי העיקרי שלו הוא הריבית.','כשהאינפלציה גבוהה הוא מעלה ריבית כדי לקרר את הכלכלה, וכשהכלכלה נחלשת הוא מוריד.','השוק מגיב לא רק להחלטה עצמה אלא בעיקר להפתעה: מה שונה ממה שציפו.'],k:'השוק סוחר על ציפיות.'},
+{t:'ירידות הן חלק מהדרך',s:['ירידה של 10% מהשיא נקראת "תיקון", והיסטורית היא קורית בממוצע בערך פעם בשנה.','ירידה של 20% ומעלה נקראת "שוק דובי". גם זה קרה כמה פעמים בכל עשור.','למשקיע חודשי, ירידה פירושה שהקנייה הבאה זולה יותר. מי שמכר בפאניקה פספס לרוב את ההתאוששות.'],k:'תנודתיות היא המחיר של התשואה.'},
+{t:'אינפלציה בשתי דקות',s:['אינפלציה היא עליית מחירים כללית. כסף שיושב בעו"ש מאבד ערך כל שנה.','מניות של חברות טובות מגינות עליה לאורך זמן, כי החברות מעלות מחירים בעצמן.','מדד המחירים לצרכן (CPI) בארה"ב מתפרסם פעם בחודש ומזיז את השווקים כי הוא משפיע על הפד.'],k:'לא להשקיע זו גם החלטה, והיא עולה כסף.'},
+{t:'שקל, דולר ומה שביניהם',s:['ה-S&P 500 נסחר בדולרים. גם אם קנית קרן בשקלים, לרוב אתה חשוף לשער הדולר.','כשהדולר מתחזק מול השקל, התיק שלך עולה בשקלים. כשהוא נחלש, הוא יורד.','יש קרנות "מנוטרלות מטבע" שמבטלות את ההשפעה הזו. זו בחירה, לא נכון או לא נכון.'],k:'תבדוק בדף הקרן אם היא מנוטרלת מטבע.'},
+{t:'מס רווחי הון בישראל',s:['על רווח ריאלי ממכירת ניירות ערך משלמים בישראל 25% מס.','המס נגבה רק כשמוכרים. כל עוד מחזיקים, הרווח ממשיך לעבוד במלואו.','בחשבון בבית השקעות ישראלי המס בדרך כלל מנוכה אוטומטית במכירה. כדאי לוודא את זה מול הבית.'],k:'לא למכור = לדחות מס.'},
+{t:'S&P, נאסד"ק ודאו: מה ההבדל?',s:['S&P 500: 500 חברות גדולות מכל הסקטורים. זה המדד שמייצג את "השוק".','נאסד"ק: כבד בטכנולוגיה, ולכן זז חזק יותר למעלה ולמטה.','דאו ג\'ונס: רק 30 חברות, משוקלל לפי מחיר המניה ולא לפי גודל החברה. ותיק, אבל פחות מייצג.'],k:'אתה מחזיק את ה-S&P, אז הוא המספר שחשוב לך.'},
+{t:'פיזור: למה לא לשים הכול במניה אחת',s:['מניה בודדת יכולה לרדת 80% ולא לחזור. מדד של 500 חברות כמעט אף פעם לא.','בתוך המדד, החברות המנצחות גדלות ותופסות יותר משקל, והחלשות יוצאות.','שים לב שה-S&P כולו בארה"ב. זה פיזור על חברות, לא על מדינות.'],k:'אף אחד לא יודע מי המנצחת הבאה, והמדד לא צריך לדעת.'},
+{t:'דוח התעסוקה',s:['ביום שישי הראשון של כל חודש ארה"ב מפרסמת כמה משרות נוספו במשק.','משרות רבות מדי עלולות להעיד על כלכלה חמה ועל ריבית גבוהה לאורך זמן. מעט מדי מעורר חשש מהאטה.','לכן לפעמים "חדשות טובות" על המשק גורמות לירידה בשוק. ההגיון הוא דרך הריבית.'],k:'בשוק, טוב ורע נמדדים מול הציפיות.'}];
+const dayN=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,0,1))/864e5);
+const lesson=LESSONS[((dayN%LESSONS.length)+LESSONS.length)%LESSONS.length];
+document.getElementById('lhead').textContent=lesson.t;
+
+/* ---------- buy day ---------- */
+function firstBizDay(y,m){const d=new Date(y,m,1);while(d.getDay()===0||d.getDay()===6||(m===0&&d.getDate()===1))d.setDate(d.getDate()+1);return d}
+const mKey=now.getFullYear()+'-'+pad(now.getMonth()+1);
+const thisBuy=firstBizDay(now.getFullYear(),now.getMonth());
+const nextBuy=firstBizDay(now.getFullYear(),now.getMonth()+1);
+const STEPS=['ההפקדה החודשית נכנסה לחשבון','בדקתי את יתרת המזומן הפנויה','ביצעתי את הקנייה הקבועה בקרן ה-S&P 500','בדקתי שהפקודה בוצעה ובאיזה מחיר','לא שיניתי את התוכנית בגלל כותרות החדשות'];
+const chk=()=>store.get('buy-'+mKey,[]);
+const done=()=>chk().length>=3&&chk().includes(2);
+function buyCard(){
+  const daysTo=Math.round((new Date(nextBuy.getFullYear(),nextBuy.getMonth(),nextBuy.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const isToday=iso(thisBuy)===todayKey;
+  document.getElementById('bhead').textContent=isToday?'היום יום קנייה!':done()?'הקנייה של החודש בוצעה':'עוד '+daysTo+' ימים';
+  document.getElementById('bsub').textContent=isToday||!done()?'לצ\'קליסט ←':'הבא: '+nextBuy.toLocaleDateString('he-IL',{day:'numeric',month:'long'});
+  return {daysTo,isToday};
+}
+buyCard();
+
+/* ---------- market data (from db) ---------- */
+let M=null;
+const fmtC=c=>(c>0?'+':'')+Number(c).toFixed(2)+'%';
+function renderMarket(){
+  const st=document.getElementById('strip');
+  if(!M){return}
+  const ix=Array.isArray(M.indices)?M.indices.slice(0,3):[];
+  st.innerHTML=ix.map(i=>'<div><b>'+esc(i.n)+'</b><div class="v">'+esc(i.v)+'</div><div class="c '+(Number(i.c)>=0?'up':'dn')+'">'+esc(fmtC(i.c))+'</div></div>').join('');
+  document.getElementById('mnote').textContent='נכון ל'+(M.label||M.date||'')+(M.updated?' · עודכן '+M.updated:'');
+  document.getElementById('mdate').textContent='עדכון שוק · '+(M.short||'');
+  document.getElementById('mhead').textContent=(M.headline||'');
+}
+
+/* ---------- stories ---------- */
+const STORIES={
+ market:()=>({t:'עדכון שוק',d:M?(M.label||''):'',slides:M&&Array.isArray(M.slides)?M.slides.map(s=>({h:s.h,p:s.p})):[{h:'אין עדיין עדכון',p:'העדכון היומי עוד לא הגיע. נסה לרענן בעוד כמה דקות.'}],cta:M?'קרא את הדוח המלא ←':null}),
+ lesson:()=>({t:'שיעור היום',d:lesson.t,slides:[{h:lesson.t,p:lesson.s[0]},{p:lesson.s[1]},{p:lesson.s[2]},{h:'השורה התחתונה',p:lesson.k}],cta:null}),
+ buy:()=>{const b=buyCard();return{t:'יום הקנייה',d:'תחילת כל חודש',slides:[
+   b.isToday?{h:'היום יום קנייה',p:'זה הרגע של התוכנית שלך. לא צריך לבדוק אם "עכשיו זמן טוב". הזמן הטוב הוא הקבוע.'}:{big:String(b.daysTo),h:'ימים ליום הקנייה הבא',p:nextBuy.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+'. ההפקדה החודשית צריכה להיכנס לפני כן.'},
+   {h:'צ\'קליסט לחודש הזה',checklist:true},
+   {h:'תזכורת',p:'מה שקרה בשוק החודש לא משנה את התוכנית. ירידה פירושה שהקנייה הזו זולה יותר.'}],cta:null}}
+};
+const ORDER=['market','lesson','buy'];
+const NAMES={market:'השוק היום',lesson:'שיעור יומי',buy:'יום קנייה'};
+const seen=k=>store.get('seen-'+k,'')===todayKey;
+function renderRings(){document.getElementById('rings').innerHTML=ORDER.map(k=>'<button class="ring'+(seen(k)?' seen':'')+'" data-open="'+k+'"><span class="o"><span class="i">'+ICON[k]+'</span></span><span>'+NAMES[k]+'</span></button>').join('')}
+renderRings();
+
+const sv=document.getElementById('sv'),bars=document.getElementById('bars'),svb=document.getElementById('svb'),svc=document.getElementById('svc');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=null,ci=0,si=0,timer=null,t0=0,elapsed=0,paused=false;const DUR=8000;
+function open(k){cur=STORIES[k]();ci=ORDER.indexOf(k);si=0;sv.className='sv on k-'+k;store.set('seen-'+k,todayKey);renderRings();
+  document.getElementById('svt').textContent=cur.t;document.getElementById('svd').textContent=cur.d;
+  bars.innerHTML=cur.slides.map(()=>'<i><b></b></i>').join('');show();document.getElementById('svx').focus()}
+function show(){const s=cur.slides[si];
+  let h='<button class="zone prev" aria-label="הקודם"></button><button class="zone next" aria-label="הבא"></button>';
+  if(s.big)h+='<div class="big">'+esc(s.big)+'</div>';
+  if(s.h)h+='<h2>'+esc(s.h)+'</h2>';
+  if(s.p)h+='<p>'+esc(s.p)+'</p>';
+  if(s.checklist){const c=chk();h+='<div class="chk">'+STEPS.map((t,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(c.includes(i)?' checked':'')+'>'+esc(t)+'</label>').join('')+'</div>'}
+  svb.innerHTML=h;
+  [...bars.children].forEach((b,i)=>{const f=b.firstChild;f.style.transition='none';f.style.width=i<si?'100%':'0'});
+  svc.hidden=!(cur.cta&&si===cur.slides.length-1);svc.textContent=cur.cta||'';
+  elapsed=0;paused=!!s.checklist;start()}
+function start(){clearTimeout(timer);if(paused)return;const f=bars.children[si].firstChild;const left=DUR-elapsed;t0=Date.now();
+  requestAnimationFrame(()=>{f.style.transition=reduce?'none':'width '+left+'ms linear';f.style.width='100%'});timer=setTimeout(next,left)}
+function hold(){if(paused)return;clearTimeout(timer);elapsed+=Date.now()-t0;const f=bars.children[si].firstChild;f.style.transition='none';f.style.width=(elapsed/DUR*100)+'%';paused=true}
+function resume(){if(!paused||cur.slides[si].checklist)return;paused=false;start()}
+function next(){if(si<cur.slides.length-1){si++;show()}else if(ci<ORDER.length-1){open(ORDER[ci+1])}else close()}
+function prev(){if(si>0){si--;show()}else if(ci>0){open(ORDER[ci-1])}else show()}
+function close(){clearTimeout(timer);sv.className='sv';cur=null}
+let pd=0;
+svb.addEventListener('click',e=>{const lp=pd&&Date.now()-pd>350;pd=0;if(lp)return;if(e.target.closest('.prev'))prev();else if(e.target.closest('.next'))next()});
+svb.addEventListener('change',e=>{const i=+e.target.dataset.i;let c=chk().filter(x=>x!==i);if(e.target.checked)c.push(i);store.set('buy-'+mKey,c);buyCard()});
+svb.addEventListener('pointerdown',e=>{if(e.target.closest('.zone')){pd=Date.now();hold()}});
+['pointerup','pointercancel','pointerleave'].forEach(n=>svb.addEventListener(n,()=>{if(cur&&!cur.slides[si].checklist)resume()}));
+document.getElementById('svx').onclick=close;
+svc.onclick=()=>{close();openReport()};
+document.addEventListener('keydown',e=>{if(rp.classList.contains('on')){if(e.key==='Escape')rp.classList.remove('on');return}
+  if(!cur)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')next();else if(e.key==='ArrowRight')prev()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+
+/* ---------- report ---------- */
+const rp=document.getElementById('rp'),rpb=document.getElementById('rpb');
+function openReport(){if(!M)return;const r=M.report||{};
+  const li=a=>(Array.isArray(a)?a:[]).map(x=>typeof x==='string'?'<li>'+esc(x)+'</li>':'<li><b>'+esc(x.b)+':</b> '+esc(x.t)+'</li>').join('');
+  rpb.innerHTML='<p class="note">'+esc(M.label)+'</p><h2>'+esc(M.headline)+'</h2>'+
+  '<table><tbody>'+(M.indices||[]).map(i=>'<tr><td>'+esc(i.n)+'</td><td class="n">'+esc(i.v)+'</td><td class="n '+(Number(i.c)>=0?'up':'dn')+'">'+esc(fmtC(i.c))+'</td></tr>').join('')+'</tbody></table>'+
+  '<h3>סקירת שוק</h3><p>'+esc(r.overview)+'</p>'+
+  '<h3>מניות שזזו</h3><ul>'+li(r.movers)+'</ul>'+
+  '<h3>מאקרו ומגמות</h3><ul>'+li(r.macro)+'</ul>'+
+  '<h3>מה בהמשך</h3><ul>'+li(r.ahead)+'</ul>'+
+  '<h3>ומה זה אומר למשקיע לטווח ארוך?</h3><p>'+esc(r.longterm)+'</p>'+
+    '<h3>מקורות</h3><ul>'+(r.sources||[]).filter(s=>/^https:\/\//.test(s.u)).map(s=>'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a></li>').join('')+'</ul>'+
+  '<p class="disc">מידע לימודי בלבד, לא ייעוץ השקעות.</p>';
+  rp.classList.add('on');rp.scrollTop=0}
+document.getElementById('rpx').onclick=()=>rp.classList.remove('on');
+
+/* ---------- data ---------- */
+fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{M=d;renderMarket()}).catch(()=>{document.getElementById('mnote').textContent='לא הצלחתי לטעון את עדכון השוק. נסה לרענן.';document.getElementById('mhead').textContent='אין עדכון זמין'});
+}
+</script>
+</body>
+</html>
