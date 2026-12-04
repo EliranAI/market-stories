@@ -72,6 +72,7 @@ header p{margin:0;color:var(--mute)}
 .zone.prev{right:0}.zone.next{left:0}
 .cta{align-self:center;background:rgba(255,255,255,.18);border:1.5px solid currentColor;border-radius:999px;padding:11px 22px;min-height:44px;font-weight:700;position:relative;z-index:3}
 .k-lesson .cta{background:rgba(0,0,0,.06)}
+.term{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.16);font-size:16px;line-height:1.45;position:relative;z-index:3}.k-lesson .term{background:rgba(0,0,0,.06)}.term b{display:block;font-size:13px;opacity:.85;margin-bottom:2px}
 .big{font-size:clamp(56px,18vw,88px);font-weight:800;line-height:1}
 /* report */
 .rp{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;display:none}
@@ -215,6 +216,7 @@ function show(){const s=cur.slides[si];
   if(s.big)h+='<div class="big">'+esc(s.big)+'</div>';
   if(s.h)h+='<h2>'+esc(s.h)+'</h2>';
   if(s.p)h+='<p>'+esc(s.p)+'</p>';
+  if(s.term&&s.term.w)h+='<div class="term"><b>מילה חדשה: '+esc(s.term.w)+'</b>'+esc(s.term.d)+'</div>';
   if(s.checklist){const c=chk();h+='<div class="chk">'+STEPS.map((t,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(c.includes(i)?' checked':'')+'>'+esc(t)+'</label>').join('')+'</div>'}
   svb.innerHTML=h;
   [...bars.children].forEach((b,i)=>{const f=b.firstChild;f.style.transition='none';f.style.width=i<si?'100%':'0'});
@@ -244,11 +246,12 @@ function openReport(){if(!M)return;const r=M.report||{};
   const li=a=>(Array.isArray(a)?a:[]).map(x=>typeof x==='string'?'<li>'+esc(x)+'</li>':'<li><b>'+esc(x.b)+':</b> '+esc(x.t)+'</li>').join('');
   rpb.innerHTML='<p class="note">'+esc(M.label)+'</p><h2>'+esc(M.headline)+'</h2>'+
   '<table><tbody>'+(M.indices||[]).map(i=>'<tr><td>'+esc(i.n)+'</td><td class="n">'+esc(i.v)+'</td><td class="n '+(Number(i.c)>=0?'up':'dn')+'">'+esc(fmtC(i.c))+'</td></tr>').join('')+'</tbody></table>'+
-  '<h3>סקירת שוק</h3><p>'+esc(r.overview)+'</p>'+
-  '<h3>מניות שזזו</h3><ul>'+li(r.movers)+'</ul>'+
-  '<h3>מאקרו ומגמות</h3><ul>'+li(r.macro)+'</ul>'+
-  '<h3>מה בהמשך</h3><ul>'+li(r.ahead)+'</ul>'+
-  '<h3>ומה זה אומר למשקיע לטווח ארוך?</h3><p>'+esc(r.longterm)+'</p>'+
+  '<h3>מה קרה, בקצרה</h3><p>'+esc(r.overview)+'</p>'+
+  '<h3>מי זזה ולמה</h3><ul>'+li(r.movers)+'</ul>'+
+  '<h3>התמונה הגדולה</h3><ul>'+li(r.macro)+'</ul>'+
+  '<h3>מה מחכה בהמשך</h3><ul>'+li(r.ahead)+'</ul>'+
+  '<h3>ומה זה אומר בשבילך?</h3><p>'+esc(r.longterm)+'</p>'+
+    ((r.terms||[]).length?'<h3>מילון קטן</h3><ul>'+li((r.terms||[]).map(t=>({b:t.w,t:t.d})))+'</ul>':'')+
     '<h3>מקורות</h3><ul>'+(r.sources||[]).filter(s=>/^https:\/\//.test(s.u)).map(s=>'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a></li>').join('')+'</ul>'+
   '<p class="disc">מידע לימודי בלבד, לא ייעוץ השקעות.</p>';
   rp.classList.add('on');rp.scrollTop=0}
