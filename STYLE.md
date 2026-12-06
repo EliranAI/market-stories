@@ -25,3 +25,10 @@ Tuesday to Saturday mornings Israel time, each covering the previous US session.
 - Source: his podcast "מיכה סטוקס מגיש" on Apple Podcasts (episode title, description and chapter list): https://podcasts.apple.com/il/podcast/id1707589009?l=he . YouTube and Telegram are blocked from the refresh environment; the summary is based on the episode page, not on listening to the audio.
 - Add one story with `id` "micha-<MMDD>", `title` "מיכה", `icon` "mic", `color` "#92400e", 3 slides: (1) what he covered, (2) what he says is coming, (3) one idea/tool he explained, translated for a monthly long-term investor. Short, in our own words, no long quotes.
 - `source` = the episode's own Apple Podcasts link. Replace the previous day's Micha story; keep it last among the news stories.
+
+## Company reports (earnings) - beyond price moves
+Eliran wants content based on what companies publish in their reports and what's expected as a result, not only price moves.
+- After a notable company (prefer S&P 500 members) reports: one story `title` "דוח", 3 slides: (1) "מה הדוח הראה" - revenue/profit vs what analysts expected, in plain numbers; (2) "מה החברה צופה" - its new guidance vs before; (3) "מה לומדים" - why the stock reacted (beat/miss vs expectations, guidance), the general lesson.
+- Sundays (or the first update of the week): one preview story `title` "השבוע" listing the week's big reports (max 4), one slide each: when (Israel time), what the company promised/what analysts expect, what to watch; plus a closing "מה לומדים" slide.
+- Explain terms (רווח למניה, תחזית/גיידנס, צפי אנליסטים) with `term`. Use analysts' consensus and company guidance from reputable previews; when sources disagree on a number, use the company's own guidance or leave it out.
+- Total stories per day: max 5 news stories (including Micha), so the screen stays clean. Drop the weakest market story if needed.
