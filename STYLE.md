@@ -20,3 +20,8 @@ Reader: Eliran, a long-term passive investor who buys an S&P 500 tracker every m
 
 ## When to update
 Tuesday to Saturday mornings Israel time, each covering the previous US session. Skip Sunday and Monday mornings and mornings after US market holidays.
+
+## Micha Stocks summary (every morning, including Sunday and Monday)
+- Source: his podcast "מיכה סטוקס מגיש" on Apple Podcasts (episode title, description and chapter list): https://podcasts.apple.com/il/podcast/id1707589009?l=he . YouTube and Telegram are blocked from the refresh environment; the summary is based on the episode page, not on listening to the audio.
+- Add one story with `id` "micha-<MMDD>", `title` "מיכה", `icon` "mic", `color` "#92400e", 3 slides: (1) what he covered, (2) what he says is coming, (3) one idea/tool he explained, translated for a monthly long-term investor. Short, in our own words, no long quotes.
+- `source` = the episode's own Apple Podcasts link. Replace the previous day's Micha story; keep it last among the news stories.
