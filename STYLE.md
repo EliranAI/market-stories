@@ -32,3 +32,12 @@ Eliran wants content based on what companies publish in their reports and what's
 - Sundays (or the first update of the week): one preview story `title` "השבוע" listing the week's big reports (max 4), one slide each: when (Israel time), what the company promised/what analysts expect, what to watch; plus a closing "מה לומדים" slide.
 - Explain terms (רווח למניה, תחזית/גיידנס, צפי אנליסטים) with `term`. Use analysts' consensus and company guidance from reputable previews; when sources disagree on a number, use the company's own guidance or leave it out.
 - Total stories per day: max 5 news stories (including Micha), so the screen stays clean. Drop the weakest market story if needed.
+
+## Sharper conclusions + approach (updated 8.12 at Eliran's request)
+Eliran felt he couldn't draw conclusions from the stories. Every update must make the "so what" explicit.
+- `bottomline` (top of the home screen): 1 to 2 sentences, the day's conclusion for a monthly S&P 500 buyer. Start with the verdict ("אין מה לשנות", "שים לב ל..."), then why.
+- Each story = 3 slides: (1) "מה קרה" (event + domino, short); (2) "למה זה חשוב לך" (how it reaches his S&P 500 holding: weight in the index, the economy, rates); (3) "המסקנה" with `verdict` - a clear one-line takeaway shown in a white box. Report stories may use "מה הדוח הראה" for slide 1.
+- Write in the spirit of the approach Eliran likes (Zvika Bergman's publicly stated view: investing itself is simple, buy an S&P 500 index fund and hold for the long term; the main enemy is investor psychology - fear, greed, loss aversion, herd behaviour, falling in love with stories). So slide 3 names the emotional trap the news triggers and what a calm long-term investor does instead.
+- Do NOT quote Bergman, attribute statements to him, or write as if he said them. Reference him only with a link to a real source.
+- Bergman's podcast "בורסה והשקעות" publishes irregularly (RSS: https://feed.podbean.com/bursasodot/feed.xml). When a new episode appears, add a story `title` "ברגמן", `icon` "mic", `color` "#334155", summarizing its main idea in 3 slides, with the episode link as `source`.
+- Conclusions are educational, never "buy X / sell Y". The verdict is about behaviour and understanding (keep buying monthly, don't react, what to watch).

@@ -54,6 +54,8 @@ h1{font-weight:800;font-size:32px;line-height:1.05;margin:4px 0 0}
 .step{font-size:14px;font-weight:700;opacity:.75;margin-bottom:8px}
 .body h2{font-size:clamp(28px,7.5vw,38px);line-height:1.1;font-weight:800;margin:0 0 14px;text-wrap:balance}
 .body p{font-size:clamp(19px,5vw,22px);line-height:1.45;margin:0;font-weight:500}
+.verdict{margin-top:20px;padding:14px 16px;border-radius:12px;background:#fff;color:#0e1525;font-size:17px;line-height:1.45;font-weight:500}.verdict b{display:block;font-size:13px;font-weight:800;margin-bottom:2px;opacity:.75}
+.bl{margin:18px 0 0;padding:16px;border-radius:14px;background:#fff;color:#0e1525}.bl b{display:block;font-size:13px;opacity:.7;margin-bottom:4px}.bl p{margin:0;font-size:17px;line-height:1.45;font-weight:500}
 .term{margin-top:20px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.22);font-size:15px;line-height:1.45}
 .term b{display:block;font-size:13px;opacity:.8;margin-bottom:2px}
 .chk{display:grid;gap:10px;margin-top:8px}
@@ -71,6 +73,7 @@ h1{font-weight:800;font-size:32px;line-height:1.05;margin:4px 0 0}
   <p class="date" id="today"></p>
   <h1>מה קרה בשוק</h1>
   <div class="rings" id="rings"></div>
+  <div class="bl" id="bl" hidden><b>השורה התחתונה להיום</b><p id="blp"></p></div>
   <div class="mkt" id="mkt">טוען…</div>
   <div class="list" id="list"></div>
   <p class="disc">לימוד ומידע בלבד, לא ייעוץ השקעות ולא המלצה לקנות או למכור.</p>
@@ -150,6 +153,7 @@ function show(){const s=slides[si];
   if(s.big)h+='<div class="big">'+esc(s.big)+'</div>';
   if(s.h)h+='<h2>'+esc(s.h)+'</h2>';
   if(s.p)h+='<p>'+esc(s.p)+'</p>';
+  if(s.verdict)h+='<div class="verdict"><b>'+esc(s.vlabel||'המסקנה שלך')+'</b>'+esc(s.verdict)+'</div>';
   if(s.term&&s.term.w)h+='<div class="term"><b>מה זה '+esc(s.term.w)+'?</b>'+esc(s.term.d)+'</div>';
   if(s.checklist){const c=chk();h+='<div class="chk">'+STEPS.map((t,i)=>'<label><input type="checkbox" data-c="'+i+'"'+(c.includes(i)?' checked':'')+'>'+esc(t)+'</label>').join('')+'</div>'}
   svb.innerHTML=h;
@@ -174,7 +178,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ring,.row');if(
 
 const mkt=document.getElementById('mkt');
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;
-  mkt.innerHTML='<span>'+esc(d.label||'')+':</span> '+esc(d.summary||'');render()})
+  mkt.innerHTML='<span>'+esc(d.label||'')+':</span> '+esc(d.summary||'');if(d.bottomline){document.getElementById('blp').textContent=d.bottomline;document.getElementById('bl').hidden=false}render()})
  .catch(()=>{mkt.textContent='לא הצלחתי לטעון את העדכון. נסה לרענן.'});
 }
 </script>
